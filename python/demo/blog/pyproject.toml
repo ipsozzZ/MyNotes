@@ -1,0 +1,51 @@
+[project]
+name = "blog"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "gaoqiming", email = "gaoqiming@dobest.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+blog = "blog:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle + Pyflakes：基础正确性
+    "I",             # isort：import 排序
+    "B",             # bugbear：常见逻辑 bug（包括可变默认参数 B006）
+    "C4",            # 推导式简化
+    "UP",            # pyupgrade：用现代语法
+    "SIM",           # 简化
+    "S",             # bandit 风格安全检查
+    "RUF",
+]
+ignore = ["E501", "S101", "D415", "D400", "RUF001", "RUF002", "RUF003"]   # 行宽交给 formatter；assert 在测试里允许
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
