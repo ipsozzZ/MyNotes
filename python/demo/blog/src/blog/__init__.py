@@ -1,9 +1,13 @@
-from blog.my_decorator import hello
+# from blog.my_decorator import hello
+
+from blog.my_generator import generator_test
+from blog.special_rule import test_sp_rule
 
 
 def main() -> None:
     print("Hello from blog!")
 
+    """
     # def bad(x: int, acc=None):
     #     if acc is None:
     #         acc = [22]
@@ -187,4 +191,11 @@ def main() -> None:
     # hello()
     # hello()
     # hello()
-    print(hello.count)
+    # print(hello.count)
+    # test_sp_rule()
+
+    """
+
+    test_sp_rule()
+
+    generator_test()

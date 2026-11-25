@@ -88,21 +88,20 @@ def multi_dec() -> str:
 
 # 类装饰器与__call__
 # 类装饰器的优势：可以保存状态（count、缓存、连接池），不用往 wrapper 闭包上挂 wrapper.count = 0 这种 hack。functools.lru_cache 就是这种思路的变体。
-class CountCalls:
+class CountCalls[**P, R]:  # 注意这里的 ** 是标记这个类型参数是 ParamSpec 种类
     def __init__(self, func: Callable[P, R]) -> None:
         self.func = func
         self.count = 0
         print("CountCalls 00000000")
         wraps(func)(self)
 
-    def __call__(self, *args: P.args, **kwargs: P.kwargs):
+    def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R:
         self.count += 1
         print("CountCalls 00000000")
         return self.func(*args, **kwargs)
 
-"""
-类装饰器使用示例
-"""
+
+# 类装饰器使用示例
 @CountCalls
 def hello() -> None:
     print("hello")
