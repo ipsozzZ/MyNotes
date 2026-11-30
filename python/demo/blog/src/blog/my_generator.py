@@ -29,6 +29,7 @@ g = chain(*tp)
 print(next(g))
 print(next(g))
 
+
 def generator_test() -> None:
     print("generator_test start!!!!")
     # avg = averager()

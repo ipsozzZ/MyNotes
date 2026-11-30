@@ -1,7 +1,9 @@
 # from blog.my_decorator import hello
 
-from blog.my_generator import generator_test
-from blog.special_rule import test_sp_rule
+# from blog.my_generator import generator_test
+# from blog.special_rule import test_sp_rule
+
+from blog.my_class import test_my_class
 
 
 def main() -> None:
@@ -196,6 +198,8 @@ def main() -> None:
 
     """
 
-    test_sp_rule()
+    # test_sp_rule()
 
-    generator_test()
+    # generator_test()
+
+    test_my_class()
