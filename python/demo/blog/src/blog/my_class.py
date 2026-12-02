@@ -38,9 +38,9 @@ from typing import Any, Self
 class MyClass:
     _instance = None
 
-    def __new__(cls, *args, **kwargs) -> Self:
+    def __new__(cls) -> Self:
         if cls._instance is None:
-            cls._instance = super().__new__(cls, *args, **kwargs)
+            cls._instance = super().__new__(cls)
         return cls._instance
 
     def __init__(self, name: str) -> None:
@@ -92,7 +92,7 @@ class Button:
 
         # 3. 调用具体子类的 __new__ 创建实例
         # 注意：这里必须调用 target_class 的 __new__，而不是 cls 的
-        instance = super(Button, target_cls).__new__(target_cls, type_name, value)
+        instance = super(Button, target_cls).__new__(target_cls)
         return instance
 
     def render(self) -> str:

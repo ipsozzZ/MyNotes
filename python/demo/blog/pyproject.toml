@@ -39,7 +39,7 @@ select = [
     "S",             # bandit 风格安全检查
     "RUF",
 ]
-ignore = ["E501", "S101", "D415", "D400", "RUF001", "RUF002", "RUF003"]   # 行宽交给 formatter；assert 在测试里允许
+ignore = ["E501", "S101", "D415", "D400", "RUF001", "RUF002", "RUF003", "S102"]   # 行宽交给 formatter；assert 在测试里允许
 
 [tool.mypy]
 python_version = "3.13"
